@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Distillation Framework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div class="app">
+
+        <!-- ── Sidebar ─────────────────────────────────────────── -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>&#9670; KD Framework</h1>
+                <p>Knowledge Distillation</p>
+            </div>
+            <nav>
+                <a href="#" data-section="dashboard" class="active">
+                    <span class="icon">&#9632;</span> Dashboard
+                </a>
+                <a href="#" data-section="taxonomy">
+                    <span class="icon">&#9776;</span> Taxonomy
+                </a>
+                <a href="#" data-section="generate">
+                    <span class="icon">&#9881;</span> Generate
+                </a>
+                <a href="#" data-section="train">
+                    <span class="icon">&#9733;</span> Train
+                </a>
+                <a href="#" data-section="predict">
+                    <span class="icon">&#9654;</span> Predict
+                </a>
+                <a href="#" data-section="evaluate">
+                    <span class="icon">&#9745;</span> Evaluate
+                </a>
+            </nav>
+        </aside>
+
+        <!-- ── Main Content ────────────────────────────────────── -->
+        <main class="main">
+
+            <!-- Toast container -->
+            <div id="toast-container" class="toast-container"></div>
+
+            <!-- ════════════════════════════════════════════════════
+                 DASHBOARD
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-dashboard" class="section active">
+                <div class="page-header">
+                    <h2>Dashboard</h2>
+                    <p>Overview of your Knowledge Distillation pipeline</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Taxonomies</div>
+                        <div class="value accent" id="stat-taxonomies">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Generations</div>
+                        <div class="value blue" id="stat-generations">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Trained Models</div>
+                        <div class="value yellow" id="stat-models">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Latest Accuracy</div>
+                        <div class="value green" id="stat-accuracy">&mdash;</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#128202; Trained Models</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>ID</th>
+                                    <th>Accuracy</th>
+                                    <th>Classes</th>
+                                    <th>Trained</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-models-body">
+                                <tr><td colspan="5" style="text-align:center;color:var(--muted);">No models trained yet</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="background:linear-gradient(135deg, var(--card), rgba(124,58,237,.08));">
+                    <h3>&#128161; Quick Start — Social Media Narrative Classification</h3>
+                    <p style="color:var(--muted);margin-bottom:12px;">
+                        Classify tweets, posts, comments, and threads into narrative categories — zero manual labeling required:
+                    </p>
+                    <ol style="color:var(--muted);padding-left:20px;line-height:2;">
+                        <li><strong style="color:var(--text);">Create a Taxonomy</strong> &mdash; click <em>"Load Sample"</em> for 12 pre-built social media narrative categories (Economic Anxiety, Climate, Tech Hype, Political Outrage, etc.)</li>
+                        <li><strong style="color:var(--text);">Generate Examples</strong> &mdash; LLM creates realistic social media posts for each narrative</li>
+                        <li><strong style="color:var(--text);">Train a Classifier</strong> &mdash; embeddings + linear model trained on the synthetic posts</li>
+                        <li><strong style="color:var(--text);">Predict</strong> &mdash; paste any social media text and get instant narrative classification</li>
+                        <li><strong style="color:var(--text);">Evaluate</strong> &mdash; check per-class precision, recall, F1, and confusion matrix</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 TAXONOMY
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-taxonomy" class="section">
+                <div class="page-header">
+                    <h2>Taxonomy Manager</h2>
+                    <p>Define categories that the classifier will learn</p>
+                </div>
+
+                <!-- Existing taxonomies -->
+                <div id="taxonomy-list" style="margin-bottom:28px;"></div>
+
+                <!-- Create form -->
+                <div class="card">
+                    <h3>&#10010; Create New Taxonomy</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Taxonomy Name</label>
+                            <input type="text" id="tax-name" placeholder="e.g. Narrative Taxonomy v1" />
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="tax-desc" placeholder="Brief description..." />
+                        </div>
+                    </div>
+
+                    <h4 style="margin:20px 0 10px;font-size:0.92rem;">Categories</h4>
+                    <div id="categories-container"></div>
+
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="addCategoryField()">+ Add Category</button>
+                        <button class="btn btn-secondary" onclick="loadSampleTaxonomy()">Load Sample (10 categories)</button>
+                        <button class="btn btn-primary" id="btn-create-taxonomy" onclick="createTaxonomy()">Create Taxonomy</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 GENERATE
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-generate" class="section">
+                <div class="page-header">
+                    <h2>Generate Examples</h2>
+                    <p>Use LLM to create synthetic training data from your taxonomy</p>
+                </div>
+
+                <div class="card">
+                    <h3>&#9881; New Generation</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Taxonomy</label>
+                            <select id="gen-taxonomy-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Examples per Category</label>
+                            <input type="number" id="gen-n-examples" value="50" min="5" max="500" />
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="btn-generate" onclick="runGeneration()">Generate Examples</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#128196; Previous Generations</h3>
+                    <div id="generations-list"></div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 TRAIN
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-train" class="section">
+                <div class="page-header">
+                    <h2>Train Classifier</h2>
+                    <p>Fit a linear classifier on embedded synthetic examples</p>
+                </div>
+
+                <div class="card">
+                    <h3>&#9733; New Training Run</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Generation</label>
+                            <select id="train-gen-select"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Model Name (optional)</label>
+                            <input type="text" id="train-model-name" placeholder="e.g. narrative_v1" />
+                        </div>
+                        <div class="form-group">
+                            <label>Test Split</label>
+                            <input type="number" id="train-test-split" value="0.2" min="0.05" max="0.5" step="0.05" />
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="btn-train" onclick="trainModel()">Train Model</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>&#128202; Trained Models</h3>
+                    <div id="models-list"></div>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 PREDICT
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-predict" class="section">
+                <div class="page-header">
+                    <h2>Predict</h2>
+                    <p>Classify new texts using a trained model</p>
+                </div>
+
+                <div class="card">
+                    <h3>&#9654; Run Prediction</h3>
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label>Model</label>
+                            <select id="predict-model-select"></select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Texts (one per line)</label>
+                            <textarea id="predict-texts" rows="8" placeholder="Enter social media posts to classify, one per line...&#10;&#10;Examples:&#10;Groceries cost me $200 this week. How is anyone surviving this economy?&#10;ChatGPT just wrote a better essay than I could. Should I be impressed or terrified?&#10;My neighbor just mowed my lawn without being asked. Humans are good.&#10;Just saw the new album drop and it's incredible. Not a skip in sight.&#10;They voted against school lunches while approving another military budget increase."></textarea>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="btn-predict" onclick="runPrediction()">Classify Texts</button>
+                    </div>
+                </div>
+
+                <div id="prediction-results" style="margin-top:20px;"></div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 EVALUATE
+                 ════════════════════════════════════════════════════ -->
+            <div id="section-evaluate" class="section">
+                <div class="page-header">
+                    <h2>Evaluate</h2>
+                    <p>Measure classifier performance on held-out data</p>
+                </div>
+
+                <div class="card">
+                    <h3>&#9745; Run Evaluation</h3>
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label>Model</label>
+                            <select id="eval-model-select"></select>
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="btn-evaluate" onclick="runEvaluation()">Evaluate Model</button>
+                    </div>
+                </div>
+
+                <div id="evaluation-results" style="margin-top:20px;"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

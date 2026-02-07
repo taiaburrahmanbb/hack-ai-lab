@@ -1,0 +1,31 @@
+10. Knowledge Distillation Framework
+Factory output: Train classifiers with minimal ground truth data using LLM-generated examples.
+
+What we build:
+- Embedding clustering pipeline for concept discovery
+- LLM-based N-shot example generation from hierarchy
+- Linear classifier training on LLM-generated labels
+- Evaluation harness for classifier accuracy
+- Integration with existing cohort/narrative taxonomies
+
+Why factory: Manual labeling takes weeks and doesn't scale. With knowledge distillation, we use the hierarchy to train on itself — LLMs generate examples, embeddings cluster concepts, classifiers learn from synthetic labels.
+
+Demo: "Define 10 narrative categories → LLM generates 100 examples each → train classifier in 2 hours → 85% accuracy without manual labeling"
+
+Reference: "The cool thing about Converseo was that it could train a classifier with almost no ground truth data... use the output of the LLM as the thing to train the linear classifier." — Paul Burkard
+
+11. R&D Hypothesis Agent
+Factory output: Agent that runs hypothesis tests overnight, returns results by morning.
+
+What we build:
+- Hypothesis specification format (YAML)
+- Claude agent that runs SQL queries, analyzes results
+- Batch execution across multiple hypotheses
+- Results dashboard with pass/fail/inconclusive
+- Evaluation set generator (Adeep starting this)
+
+Why factory: Paul identified 30+ hypotheses that need testing. Running them linearly = months. Running them via agent = overnight.
+
+Demo: "Submit 30 hypotheses at 6pm → agent runs overnight → 27 tested by morning with results summary"
+
+Reference: "How do we automate hypothesis testing... that's like months of someone's time that could be done in a few days" — Paul Burkard

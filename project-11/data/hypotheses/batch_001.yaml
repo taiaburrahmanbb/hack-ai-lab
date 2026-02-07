@@ -1,0 +1,117 @@
+metadata:
+  batch_id: batch_001
+  author: Paul Burkard
+  created: '2026-02-06'
+  database: demo_analytics
+  description: Q1 narrative analysis hypotheses
+
+hypotheses:
+  - id: H001
+    title: Economic anxiety correlates with negative sentiment
+    description: >
+      Users who engage with economic anxiety narratives show
+      significantly higher negative sentiment scores compared
+      to the general population.
+    type: comparison
+    population:
+      target: Users in 'Economic Anxiety' cohort
+      control: All users not in 'Economic Anxiety' cohort
+    metric: avg_sentiment_score
+    expected_direction: lower
+    significance_level: 0.05
+    minimum_sample_size: 100
+    tables_hint:
+      - user_cohorts
+      - sentiment_scores
+      - user_posts
+    time_range:
+      start: '2025-01-01'
+      end: '2025-12-31'
+    tags:
+      - sentiment
+      - economic
+      - cohort-analysis
+
+  - id: H002
+    title: Climate narrative engagement increases in summer
+    description: >
+      Engagement with climate-related narratives shows a statistically
+      significant increase during June-August compared to other months.
+    type: trend
+    metric: engagement_count
+    expected_direction: higher
+    significance_level: 0.05
+    minimum_sample_size: 30
+    tables_hint:
+      - narrative_engagement
+      - content_tags
+    time_range:
+      start: '2024-01-01'
+      end: '2025-12-31'
+    tags:
+      - climate
+      - seasonal
+      - trend
+
+  - id: H003
+    title: Tech optimism cohort has higher content sharing rate
+    description: >
+      Users classified in the 'Tech Optimism' cohort share content
+      at a rate at least 20% higher than the average user.
+    type: comparison
+    population:
+      target: Users in 'Tech Optimism' cohort
+      control: Average across all users
+    metric: shares_per_user
+    expected_direction: higher
+    effect_size_minimum: 0.20
+    significance_level: 0.05
+    minimum_sample_size: 50
+    tables_hint:
+      - user_cohorts
+      - content_shares
+    tags:
+      - tech
+      - sharing
+      - cohort-analysis
+
+  - id: H004
+    title: Political outrage cohort posts more frequently
+    description: >
+      Users in the Political Outrage cohort create significantly more
+      posts per month than users outside the cohort.
+    type: comparison
+    population:
+      target: Users in 'Political Outrage' cohort
+      control: Non-cohort users
+    metric: posts_per_user
+    expected_direction: higher
+    significance_level: 0.05
+    minimum_sample_size: 50
+    tables_hint:
+      - user_cohorts
+      - user_posts
+    tags:
+      - political
+      - posting-rate
+
+  - id: H005
+    title: Social justice cohort has more positive sentiment
+    description: >
+      Users in the Social Justice cohort show significantly more
+      positive sentiment in their posts than the general population.
+    type: comparison
+    population:
+      target: Users in 'Social Justice' cohort
+      control: All other users
+    metric: avg_sentiment_score
+    expected_direction: higher
+    significance_level: 0.05
+    minimum_sample_size: 100
+    tables_hint:
+      - user_cohorts
+      - sentiment_scores
+      - user_posts
+    tags:
+      - social-justice
+      - sentiment

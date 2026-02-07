@@ -1,0 +1,86 @@
+categories:
+- description: Concerns about personal or national economic conditions
+  keywords:
+  - inflation
+  - recession
+  - cost of living
+  - unemployment
+  name: Economic Anxiety
+  parent: null
+- description: Urgency around climate change action
+  keywords:
+  - emissions
+  - global warming
+  - net zero
+  - renewable energy
+  name: Climate Urgency
+  parent: null
+- description: Positive outlook on technology solving problems
+  keywords:
+  - AI
+  - automation
+  - innovation
+  - startups
+  name: Tech Optimism
+  parent: null
+- description: Concerns about healthcare availability and costs
+  keywords:
+  - insurance
+  - hospital
+  - medication
+  - public health
+  name: Healthcare Access
+  parent: null
+- description: Division in political discourse
+  keywords:
+  - partisan
+  - divide
+  - extremism
+  - bipartisan
+  name: Political Polarization
+  parent: null
+- description: Debates about education system changes
+  keywords:
+  - schools
+  - curriculum
+  - student debt
+  - teachers
+  name: Education Reform
+  parent: null
+- description: Advocacy for equality and human rights
+  keywords:
+  - equality
+  - rights
+  - discrimination
+  - inclusion
+  name: Social Justice
+  parent: null
+- description: Concerns about defense and safety
+  keywords:
+  - military
+  - terrorism
+  - border
+  - cybersecurity
+  name: National Security
+  parent: null
+- description: Discussions about cultural values and identity
+  keywords:
+  - tradition
+  - heritage
+  - immigration
+  - diversity
+  name: Cultural Identity
+  parent: null
+- description: Concerns about data privacy and surveillance
+  keywords:
+  - data
+  - surveillance
+  - encryption
+  - tracking
+  name: Digital Privacy
+  parent: null
+category_count: 10
+created_at: '2026-02-06T17:54:36.294656'
+description: 10 narrative categories for social media analysis
+id: 7a564c285c
+name: Narrative Taxonomy v1

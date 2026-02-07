@@ -1,0 +1,15 @@
+Team
+
+Lead(s)
+
+Members
+
+Projects
+
+1. AI R&D Lab
+
+Hasnat
+
+Adib, Taiabur
+
+Knowledge Distillation (#10), R&D Hypothesis Agent (#11)

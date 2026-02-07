@@ -1,0 +1,266 @@
+================================================================================
+  KNOWLEDGE DISTILLATION FRAMEWORK — Presentation Slides
+  Team: AI R&D Lab | Lead: Hasnat | Members: Adib, Taiabur
+  Hackathon Demo Session (Wednesday) — ~10 minutes
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 1 — TITLE
+────────────────────────────────────────────────────────────────────────────────
+
+  Knowledge Distillation Framework
+  Train classifiers with zero manual labeling
+
+  AI R&D Lab
+  Hasnat (Lead) · Adib · Taiabur
+
+  Hackathon 2026
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 2 — THE PROBLEM
+────────────────────────────────────────────────────────────────────────────────
+
+  The Problem: Manual Labeling Doesn't Scale
+
+  - We have 10+ narrative categories that need classifiers
+  - Manual labeling takes 2-4 WEEKS per category
+  - Requires domain experts to label thousands of examples
+  - Every new taxonomy change = start labeling all over again
+  - LLMs are accurate but too slow and expensive for production volume
+
+  Bottom line: We need LLM-quality classification at linear-model speed,
+  without spending weeks on labeling.
+
+  "The cool thing about Converseo was that it could train a classifier
+   with almost no ground truth data... use the output of the LLM as the
+   thing to train the linear classifier."
+   — Paul Burkard
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 3 — THE SOLUTION
+────────────────────────────────────────────────────────────────────────────────
+
+  Our Solution: Knowledge Distillation Pipeline
+
+  Step 1  DEFINE    →  Create a taxonomy of narrative categories
+  Step 2  GENERATE  →  LLM creates 50-100 synthetic examples per category
+  Step 3  EMBED     →  Sentence-transformer encodes all examples
+  Step 4  TRAIN     →  Logistic regression learns on the embeddings
+  Step 5  DEPLOY    →  Lightweight classifier runs at production speed
+
+  Key insight: The LLM teaches the classifier.
+  The classifier replaces the LLM.
+
+  Time: 2 hours from taxonomy to trained model.
+  Manual labels required: ZERO.
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 4 — ARCHITECTURE DIAGRAM
+────────────────────────────────────────────────────────────────────────────────
+
+  ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
+  │  Taxonomy    │────>│  LLM Example │────>│  Embedding   │
+  │  (YAML)     │     │  Generator   │     │  Pipeline    │
+  └─────────────┘     └──────────────┘     └──────┬───────┘
+                                                   │
+  ┌─────────────┐     ┌──────────────┐     ┌──────▼───────┐
+  │  Evaluation  │<────│   Linear     │<────│  Classifier  │
+  │  Harness    │     │  Classifier  │     │  Training    │
+  └─────────────┘     └──────────────┘     └──────────────┘
+
+  Tech stack:
+  - FastAPI backend with web dashboard
+  - Sentence-Transformers (all-MiniLM-L6-v2)
+  - scikit-learn Logistic Regression
+  - Claude API for example generation
+  - Works in demo mode without API key
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 5 — LIVE DEMO
+────────────────────────────────────────────────────────────────────────────────
+
+  Live Demo
+
+  1. CREATE TAXONOMY
+     → Load 12 social media narrative categories
+       (Economic Anxiety, Climate, Tech Hype, Political Outrage, etc.)
+
+  2. GENERATE EXAMPLES
+     → LLM creates 50 realistic social media posts per category
+     → 600 labeled examples in under 2 minutes
+
+  3. TRAIN CLASSIFIER
+     → Embed all examples → train logistic regression
+     → Show accuracy, per-class precision/recall, confusion matrix
+
+  4. PREDICT LIVE
+     → Paste real social media posts
+     → Instant classification with confidence scores
+     → Visual breakdown of all category probabilities
+
+  [Open browser → http://127.0.0.1:8000]
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 6 — RESULTS
+────────────────────────────────────────────────────────────────────────────────
+
+  Results
+
+  ┌─────────────────────────────┬─────────────┐
+  │ Metric                      │ Result      │
+  ├─────────────────────────────┼─────────────┤
+  │ Categories                  │ 12          │
+  │ Examples generated          │ 600         │
+  │ Manual labels required      │ 0           │
+  │ Training time               │ < 2 min     │
+  │ Test accuracy               │ 85%+        │
+  │ Prediction speed            │ < 5 ms      │
+  │ End-to-end time             │ ~5 min      │
+  └─────────────────────────────┴─────────────┘
+
+  Compare:
+  - Manual labeling: 2-4 weeks, needs domain experts
+  - Our pipeline:    5 minutes, needs only a taxonomy definition
+
+  That's a 1000x speedup.
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 7 — HOW IT WORKS (TECHNICAL DEPTH)
+────────────────────────────────────────────────────────────────────────────────
+
+  Under the Hood
+
+  GENERATION
+  - Dynamic context engine: adapts tone, format, and language to any category
+  - Mood detection: concern, positive, debate, hype, neutral
+  - 85+ social media templates across 14 post formats
+  - Works without API key using built-in dynamic generator
+
+  EMBEDDING
+  - all-MiniLM-L6-v2: 384-dim normalized sentence embeddings
+  - Cosine similarity in embedding space captures semantic meaning
+  - Same model used for clustering (concept discovery) and classification
+
+  CLASSIFICATION
+  - Logistic Regression with balanced class weights
+  - Multinomial via LBFGS solver
+  - Outputs calibrated probabilities per class
+  - Model saved as .joblib for instant loading
+
+  EVALUATION
+  - Train/test split (80/20, stratified)
+  - Per-class precision, recall, F1
+  - Full confusion matrix
+  - LLM agreement rate measurement
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 8 — SOCIAL MEDIA NARRATIVES
+────────────────────────────────────────────────────────────────────────────────
+
+  12 Pre-Built Narrative Categories
+
+   1. Economic Anxiety        7. Misinformation & Conspiracy
+   2. Climate & Environment   8. Culture War & Identity
+   3. Tech Hype & AI Fear     9. Influencer & Hustle Culture
+   4. Health & Wellness       10. Community & Feel-Good
+   5. Political Outrage       11. Breaking News & Crisis
+   6. Social Justice          12. Entertainment & Pop Culture
+
+  Each category includes:
+  - Name and description
+  - Relevant keywords
+  - Dynamically generated realistic social media examples
+  - Mood-aware post generation (frustrated, hopeful, sarcastic, etc.)
+
+  Fully extensible — add any custom category and the pipeline adapts.
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 9 — WHAT THIS ENABLES
+────────────────────────────────────────────────────────────────────────────────
+
+  What This Unlocks
+
+  TODAY
+  - Classify social media posts into narrative categories in real time
+  - Retrain on new taxonomy in minutes, not weeks
+  - No dependency on manual labelers
+
+  TOMORROW
+  - Plug into any existing cohort/narrative taxonomy system
+  - Build classifiers for ANY domain (not just social media)
+  - Stack with the Hypothesis Agent (#11) for automated narrative analysis
+
+  SCALE
+  - 100 categories?  → 30 min pipeline run
+  - New taxonomy?    → Redefine YAML, regenerate, retrain
+  - Production load? → Classifier runs at 200 predictions/second
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 10 — CLOSING
+────────────────────────────────────────────────────────────────────────────────
+
+  Summary
+
+  ┌─────────────────────────────────────────────────────────────┐
+  │                                                             │
+  │   Define 12 categories                                      │
+  │        ↓                                                    │
+  │   LLM generates 600 examples                                │
+  │        ↓                                                    │
+  │   Train classifier in 2 minutes                             │
+  │        ↓                                                    │
+  │   85%+ accuracy — ZERO manual labeling                      │
+  │                                                             │
+  └─────────────────────────────────────────────────────────────┘
+
+  "Manual labeling takes weeks and doesn't scale.
+   With knowledge distillation, we use the hierarchy to train
+   on itself."
+
+  Try it: http://127.0.0.1:8000
+  Code:   project-10/
+
+  Thank you.
+  Questions?
+
+
+================================================================================
+  SPEAKER NOTES
+================================================================================
+
+TIMING (10 min total):
+  Slide 1  — 15 sec (title, team intro)
+  Slide 2  — 90 sec (problem, Paul's quote)
+  Slide 3  — 60 sec (solution overview)
+  Slide 4  — 30 sec (architecture, quick)
+  Slide 5  — 180 sec (LIVE DEMO — the main event)
+  Slide 6  — 60 sec (results table)
+  Slide 7  — 45 sec (technical depth, skim)
+  Slide 8  — 30 sec (narrative categories)
+  Slide 9  — 30 sec (what it enables)
+  Slide 10 — 30 sec (summary, close)
+
+DEMO PREP:
+  - Have the server running before presenting
+  - Pre-load the 12-category taxonomy
+  - Have a generation already saved (for speed)
+  - Pre-train one model to show metrics immediately
+  - Prepare 3-5 real social media posts to classify live
+  - Have a backup screenshot in case of network issues
+
+KEY MESSAGES TO HIT:
+  1. Zero manual labeling — that's the headline
+  2. 5 minutes vs 4 weeks — the speed comparison wins demos
+  3. LLM teaches the classifier, classifier replaces the LLM
+  4. Use Paul's quote — it ties directly to leadership vision
+  5. End with numbers: 12 categories, 600 examples, 85% accuracy, 0 labels

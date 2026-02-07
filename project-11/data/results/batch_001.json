@@ -1,0 +1,101 @@
+{
+  "batch_id": "batch_001",
+  "run_timestamp": "2026-02-06T20:48:08.024116",
+  "total_hypotheses": 5,
+  "summary": {
+    "pass": 4,
+    "fail": 0,
+    "inconclusive": 1,
+    "error": 0
+  },
+  "results": [
+    {
+      "hypothesis_id": "H001",
+      "verdict": "pass",
+      "p_value": 0.0,
+      "effect_size": -1.3968,
+      "sample_size": 13751,
+      "summary": "Target mean=-0.3008, Control mean=0.1415. t=-86.437, p=0.000000, Cohen's d=-1.3968.",
+      "reasoning": "Ran Welch's t-test comparing Economic Anxiety cohort sentiment against non-cohort users. Statistically significant at alpha=0.05. Direction matches expected (lower).",
+      "queries_executed": [
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Economic Anxiety'",
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Economic Anxiety')",
+        "SELECT s.sentiment_score FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Economic Anxiety'",
+        "SELECT s.sentiment_score FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Economic Anxiety')"
+      ],
+      "title": "Economic anxiety correlates with negative sentiment",
+      "attempts": 1,
+      "completed_at": "2026-02-06T20:48:08.004937"
+    },
+    {
+      "hypothesis_id": "H002",
+      "verdict": "pass",
+      "p_value": 0.0,
+      "effect_size": 7.2697,
+      "sample_size": 24,
+      "summary": "Summer avg=473.8, Other avg=170.9, p=0.000000.",
+      "reasoning": "Compared summer (Jun-Aug) vs other months engagement counts for climate narrative.",
+      "queries_executed": [
+        "SELECT strftime('%Y-%m', created_at) as month, COUNT(*) as engagement_count FROM narrative_engagement WHERE narrative = 'climate' GROUP BY month ORDER BY month"
+      ],
+      "title": "Climate narrative engagement increases in summer",
+      "attempts": 1,
+      "completed_at": "2026-02-06T20:48:07.794824"
+    },
+    {
+      "hypothesis_id": "H003",
+      "verdict": "pass",
+      "p_value": 0.0,
+      "effect_size": 1.1556,
+      "sample_size": 13652,
+      "summary": "Target mean=0.3408, Control mean=-0.0375. t=66.221, p=0.000000, Cohen's d=1.1556.",
+      "reasoning": "Ran Welch's t-test comparing Tech Optimism cohort sentiment against non-cohort users. Statistically significant at alpha=0.05. Direction matches expected (higher).",
+      "queries_executed": [
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Tech Optimism'",
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Tech Optimism')",
+        "SELECT s.sentiment_score FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Tech Optimism'",
+        "SELECT s.sentiment_score FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Tech Optimism')"
+      ],
+      "title": "Tech optimism cohort has higher content sharing rate",
+      "attempts": 1,
+      "completed_at": "2026-02-06T20:48:07.995426"
+    },
+    {
+      "hypothesis_id": "H004",
+      "verdict": "pass",
+      "p_value": 0.029978,
+      "effect_size": 0.0401,
+      "sample_size": 13326,
+      "summary": "Target mean=0.0514, Control mean=0.0420. t=2.171, p=0.029978, Cohen's d=0.0401.",
+      "reasoning": "Ran Welch's t-test comparing Political Outrage cohort sentiment against non-cohort users. Statistically significant at alpha=0.05. Direction matches expected (higher).",
+      "queries_executed": [
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Political Outrage'",
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Political Outrage')",
+        "SELECT s.sentiment_score FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Political Outrage'",
+        "SELECT s.sentiment_score FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Political Outrage')"
+      ],
+      "title": "Political outrage cohort posts more frequently",
+      "attempts": 1,
+      "completed_at": "2026-02-06T20:48:07.973683"
+    },
+    {
+      "hypothesis_id": "H005",
+      "verdict": "inconclusive",
+      "p_value": 0.140122,
+      "effect_size": 0.0277,
+      "sample_size": 13308,
+      "summary": "Target mean=0.0461, Control mean=0.0433. t=1.476, p=0.140122, Cohen's d=0.0277.",
+      "reasoning": "Ran Welch's t-test comparing Social Justice cohort sentiment against non-cohort users. Not significant at alpha=0.05. Direction does not match expected (higher).",
+      "queries_executed": [
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Social Justice'",
+        "SELECT AVG(s.sentiment_score) as avg_score, COUNT(*) as n FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Social Justice')",
+        "SELECT s.sentiment_score FROM user_cohorts uc JOIN user_posts up ON uc.user_id = up.user_id JOIN sentiment_scores s ON up.post_id = s.post_id WHERE uc.cohort = 'Social Justice'",
+        "SELECT s.sentiment_score FROM user_posts up JOIN sentiment_scores s ON up.post_id = s.post_id WHERE up.user_id NOT IN (  SELECT user_id FROM user_cohorts WHERE cohort = 'Social Justice')"
+      ],
+      "title": "Social justice cohort has more positive sentiment",
+      "attempts": 1,
+      "completed_at": "2026-02-06T20:48:08.024044"
+    }
+  ],
+  "status": "completed"
+}

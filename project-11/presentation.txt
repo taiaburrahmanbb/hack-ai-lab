@@ -1,0 +1,352 @@
+================================================================================
+  R&D HYPOTHESIS AGENT — Presentation Slides
+  Team: AI R&D Lab | Lead: Hasnat | Members: Adib, Taiabur
+  Hackathon Demo Session (Wednesday) — ~10 minutes
+================================================================================
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 1 — TITLE
+────────────────────────────────────────────────────────────────────────────────
+
+  R&D Hypothesis Agent
+  Submit 30 hypotheses at 6pm — results by morning
+
+  AI R&D Lab
+  Hasnat (Lead) · Adib · Taiabur
+
+  Hackathon 2026
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 2 — THE PROBLEM
+────────────────────────────────────────────────────────────────────────────────
+
+  The Problem: Hypothesis Testing is a Bottleneck
+
+  - Paul identified 30+ research hypotheses that need testing
+  - Each one requires:
+      → Understand the claim
+      → Write the SQL queries
+      → Run against production data
+      → Apply statistical tests
+      → Interpret and document findings
+  - An analyst does 1-2 per day
+  - 30 hypotheses = 3-4 months of analyst time
+  - Meanwhile, new hypotheses keep piling up
+
+  "How do we automate hypothesis testing... that's like months
+   of someone's time that could be done in a few days"
+   — Paul Burkard
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 3 — THE SOLUTION
+────────────────────────────────────────────────────────────────────────────────
+
+  Our Solution: An Autonomous Testing Agent
+
+  HUMAN writes:    Hypothesis in YAML (plain English + metadata)
+  AGENT does:      Everything else
+
+  Step 1  PARSE     →  Read the hypothesis spec
+  Step 2  EXPLORE   →  Discover table schemas
+  Step 3  QUERY     →  Write and execute SQL
+  Step 4  ANALYZE   →  Run statistical tests (t-test, p-values)
+  Step 5  VERDICT   →  Pass / Fail / Inconclusive
+  Step 6  REPORT    →  Full reasoning, queries, and metrics
+
+  Submit a batch of 30 at 6pm.
+  Results dashboard ready by morning.
+  Months of work → overnight.
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 4 — ARCHITECTURE DIAGRAM
+────────────────────────────────────────────────────────────────────────────────
+
+  ┌────────────┐    ┌──────────────┐    ┌─────────────────┐
+  │  YAML      │───>│  Hypothesis  │───>│  Claude Agent    │
+  │  Batch     │    │  Parser      │    │  (Tool Use Loop) │
+  └────────────┘    └──────────────┘    └───────┬─────────┘
+                                                │
+                         ┌──────────────────────┤
+                         │                      │
+                ┌────────▼────────┐    ┌────────▼────────┐
+                │  SQL Executor   │    │  Statistical    │
+                │  (Sandboxed,    │    │  Analysis       │
+                │   Read-Only)    │    │  (SciPy)        │
+                └────────┬────────┘    └────────┬────────┘
+                         │                      │
+                ┌────────▼──────────────────────▼────────┐
+                │          Batch Orchestrator             │
+                │  (Parallel, Retry, Progress Tracking)   │
+                └────────────────────┬───────────────────┘
+                                     │
+                ┌────────────────────▼───────────────────┐
+                │     Results Dashboard + Audit Log       │
+                └────────────────────────────────────────┘
+
+  Tech stack:
+  - FastAPI + web dashboard
+  - Claude API with tool use (run_sql, get_schema, submit_result)
+  - Built-in SQLite demo database (2,000 users, 6 cohorts)
+  - SciPy for Welch's t-test, p-values, effect sizes
+  - Full simulation mode without API key
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 5 — THE YAML FORMAT
+────────────────────────────────────────────────────────────────────────────────
+
+  Hypothesis Spec — Human-Readable, Machine-Executable
+
+  ┌──────────────────────────────────────────────────────────┐
+  │  - id: H001                                              │
+  │    title: "Economic anxiety correlates with negative      │
+  │            sentiment"                                     │
+  │    type: comparison                                       │
+  │    population:                                            │
+  │      target: "Users in Economic Anxiety cohort"           │
+  │      control: "All other users"                           │
+  │    metric: avg_sentiment_score                            │
+  │    expected_direction: lower                              │
+  │    significance_level: 0.05                               │
+  │    tables_hint:                                           │
+  │      - user_cohorts                                       │
+  │      - sentiment_scores                                   │
+  └──────────────────────────────────────────────────────────┘
+
+  Supported types:
+  - comparison   (t-test between groups)
+  - trend        (seasonal / time-series patterns)
+  - correlation  (relationship between variables)
+  - distribution (shape of data)
+
+  Analysts write YAML.  Agent does the rest.
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 6 — LIVE DEMO
+────────────────────────────────────────────────────────────────────────────────
+
+  Live Demo
+
+  1. SHOW THE BATCH
+     → 5 pre-loaded hypotheses in batch_001
+     → Economic anxiety, climate trends, tech sharing, political posting,
+       social justice sentiment
+
+  2. EXPLORE THE DATABASE
+     → Browse 7 tables: users, user_cohorts, user_posts,
+       sentiment_scores, narrative_engagement, content_shares, content_tags
+     → Run a live SQL query to show the data
+
+  3. RUN THE BATCH
+     → Click "Run All Hypotheses"
+     → Watch verdicts appear: PASS, FAIL, INCONCLUSIVE
+     → Show p-values, effect sizes, sample sizes
+
+  4. DRILL INTO RESULTS
+     → Expand H001: see the SQL queries the agent wrote
+     → See the statistical reasoning
+     → Show the audit log — every query traced
+
+  5. TEST A SINGLE HYPOTHESIS
+     → Type a custom hypothesis in the UI
+     → Run it live → instant verdict
+
+  [Open browser → http://127.0.0.1:8001]
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 7 — RESULTS
+────────────────────────────────────────────────────────────────────────────────
+
+  Demo Batch Results
+
+  ┌──────┬──────────────────────────────────────┬───────────┬──────────┐
+  │ ID   │ Hypothesis                           │ Verdict   │ p-value  │
+  ├──────┼──────────────────────────────────────┼───────────┼──────────┤
+  │ H001 │ Economic anxiety → negative sentiment│ PASS      │ < 0.001  │
+  │ H002 │ Climate engagement peaks in summer   │ PASS/FAIL │ varies   │
+  │ H003 │ Tech optimism → higher sharing       │ PASS      │ < 0.05   │
+  │ H004 │ Political outrage → more posts       │ varies    │ varies   │
+  │ H005 │ Social justice → positive sentiment  │ varies    │ varies   │
+  └──────┴──────────────────────────────────────┴───────────┴──────────┘
+
+  Each result includes:
+  - Verdict (pass / fail / inconclusive)
+  - p-value and effect size (Cohen's d)
+  - Sample size
+  - Full reasoning paragraph
+  - Every SQL query executed (audit trail)
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 8 — TECHNICAL DEPTH
+────────────────────────────────────────────────────────────────────────────────
+
+  Under the Hood
+
+  AGENT LOOP (Claude Tool Use)
+  1. Agent reads hypothesis spec
+  2. Calls get_table_schema to discover columns
+  3. Writes SQL queries (target group vs control group)
+  4. Calls run_sql to execute each query
+  5. Receives rows → applies Welch's t-test (SciPy)
+  6. Computes p-value + Cohen's d effect size
+  7. Calls submit_result with verdict + reasoning
+  → Max 15 iterations per hypothesis (safety limit)
+
+  SECURITY
+  - Read-only: INSERT/UPDATE/DELETE/DROP/ALTER blocked
+  - Query timeout: 30 seconds max
+  - Row limit: 10,000 rows max per query
+  - Full audit log of every query
+
+  BATCH ORCHESTRATOR
+  - 3 hypotheses tested in parallel (configurable)
+  - 2 automatic retries on failure
+  - Progress tracking via API
+
+  DEMO DATABASE
+  - 2,000 users across 6 narrative cohorts
+  - 17,000 posts with sentiment scores
+  - 21,000 engagement events
+  - Real statistical biases baked into the data
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 9 — WHAT THIS ENABLES
+────────────────────────────────────────────────────────────────────────────────
+
+  What This Unlocks
+
+  TODAY (Demo Mode)
+  - Test hypotheses against the built-in demo database
+  - Real statistics, real p-values, real verdicts
+  - Full web dashboard with audit trail
+
+  WITH API KEY (Agent Mode)
+  - Claude dynamically plans queries for ANY hypothesis
+  - Adapts to any database schema
+  - Handles complex multi-step analyses
+
+  WITH PRODUCTION DATABASE
+  - Connect to real analytics DB via DATABASE_URL
+  - Submit 30+ hypotheses at end of day
+  - Results dashboard ready by morning
+  - 3 months of analyst work → overnight
+
+  STACKING WITH PROJECT #10
+  - Knowledge Distillation classifies social media narratives
+  - Hypothesis Agent tests claims ABOUT those narratives
+  - Full automated narrative intelligence pipeline
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 10 — THE COMPARISON
+────────────────────────────────────────────────────────────────────────────────
+
+  Before vs After
+
+  ┌───────────────────────┬──────────────┬──────────────────┐
+  │                       │ BEFORE       │ AFTER (Agent)    │
+  ├───────────────────────┼──────────────┼──────────────────┤
+  │ Hypotheses per day    │ 1-2          │ 30+              │
+  │ Time for 30 tests     │ 3-4 months   │ Overnight        │
+  │ SQL writing           │ Manual       │ Automated        │
+  │ Statistical analysis  │ Manual       │ Automated        │
+  │ Documentation         │ Manual       │ Auto-generated   │
+  │ Audit trail           │ None         │ Every query logged│
+  │ Scalability           │ Linear       │ Parallel         │
+  └───────────────────────┴──────────────┴──────────────────┘
+
+  Cost of 30 hypotheses:
+  - Before:  ~480 analyst-hours ($50K+ at loaded rate)
+  - After:   ~$5 in API calls + overnight compute
+
+
+────────────────────────────────────────────────────────────────────────────────
+  SLIDE 11 — CLOSING
+────────────────────────────────────────────────────────────────────────────────
+
+  Summary
+
+  ┌─────────────────────────────────────────────────────────────┐
+  │                                                             │
+  │   Write hypotheses in YAML                                  │
+  │        ↓                                                    │
+  │   Agent writes SQL, runs queries, applies statistics        │
+  │        ↓                                                    │
+  │   Pass / Fail / Inconclusive — with full reasoning          │
+  │        ↓                                                    │
+  │   30 hypotheses overnight. 3 months → 1 night.              │
+  │                                                             │
+  └─────────────────────────────────────────────────────────────┘
+
+  "How do we automate hypothesis testing... that's like months
+   of someone's time that could be done in a few days."
+   — Paul Burkard
+
+  We built the thing that does it in a few hours.
+
+  Try it: http://127.0.0.1:8001
+  Code:   project-11/
+
+  Thank you.
+  Questions?
+
+
+================================================================================
+  SPEAKER NOTES
+================================================================================
+
+TIMING (10 min total):
+  Slide 1  — 15 sec (title, team intro)
+  Slide 2  — 90 sec (problem, Paul's quote, the 3-month bottleneck)
+  Slide 3  — 60 sec (solution overview, the 6-step flow)
+  Slide 4  — 30 sec (architecture, point at key components)
+  Slide 5  — 30 sec (YAML format, show it's human-readable)
+  Slide 6  — 180 sec (LIVE DEMO — the main event)
+  Slide 7  — 30 sec (results table, hit the numbers)
+  Slide 8  — 45 sec (technical depth, skim quickly)
+  Slide 9  — 30 sec (what it enables, mention stacking with #10)
+  Slide 10 — 15 sec (before/after table, let numbers speak)
+  Slide 11 — 30 sec (summary, Paul's quote, close)
+
+DEMO PREP:
+  - Have the server running on port 8001 before presenting
+  - batch_001 with 5 hypotheses is pre-loaded
+  - Run the batch ONCE before the demo so results are cached
+    (for a fast fallback if live run is slow)
+  - Prepare one custom hypothesis to type live
+  - Have the Explore DB page ready to show a quick query
+  - Backup: screenshot of results in case of issues
+
+KEY MESSAGES TO HIT:
+  1. 30 hypotheses overnight — that's the headline
+  2. 3 months → 1 night — the time compression wins demos
+  3. Analysts write YAML, agent does everything else
+  4. Real statistics: p-values, effect sizes, not just vibes
+  5. Full audit trail: every query the agent ran is logged
+  6. Use Paul's quote — ties directly to leadership vision
+  7. Mention stacking with Project #10 — shows the bigger picture
+
+POTENTIAL QUESTIONS & ANSWERS:
+  Q: "What if the agent writes bad SQL?"
+  A: Read-only sandbox, keyword blocklist, 30s timeout, audit log.
+     Bad queries fail safely — they don't break anything.
+
+  Q: "How accurate is the agent vs a human analyst?"
+  A: In simulation mode, it runs the same statistical tests a human would.
+     In Claude mode, we target 80%+ agreement with human verdicts.
+
+  Q: "Can this work with our real production database?"
+  A: Yes. Set DATABASE_URL in .env and the agent connects to any
+     PostgreSQL/MySQL database. Demo uses built-in SQLite.
+
+  Q: "What about hypotheses the agent can't test?"
+  A: It returns 'inconclusive' with an explanation of why.
+     No false confidence — it knows what it doesn't know.

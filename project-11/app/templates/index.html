@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>R&D Hypothesis Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo"><h1>&#9670; Hypothesis Agent</h1><p>R&D Automation</p></div>
+        <nav>
+            <a href="#" data-section="dashboard" class="active"><span class="icon">&#9632;</span> Dashboard</a>
+            <a href="#" data-section="batches"><span class="icon">&#9776;</span> Batches</a>
+            <a href="#" data-section="run"><span class="icon">&#9654;</span> Run Tests</a>
+            <a href="#" data-section="results"><span class="icon">&#9745;</span> Results</a>
+            <a href="#" data-section="explore"><span class="icon">&#128451;</span> Explore DB</a>
+            <a href="#" data-section="audit"><span class="icon">&#128220;</span> Audit Log</a>
+        </nav>
+    </aside>
+    <main class="main">
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- DASHBOARD -->
+        <div id="section-dashboard" class="section active">
+            <div class="page-header"><h2>Dashboard</h2><p>R&D Hypothesis Testing Agent overview</p></div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="label">Batches</div><div class="value accent" id="stat-batches">0</div></div>
+                <div class="stat-card"><div class="label">Hypotheses</div><div class="value blue" id="stat-hypotheses">0</div></div>
+                <div class="stat-card"><div class="label">Tested</div><div class="value yellow" id="stat-tested">0</div></div>
+                <div class="stat-card"><div class="label">Passed</div><div class="value green" id="stat-pass">0</div></div>
+                <div class="stat-card"><div class="label">Failed</div><div class="value red" id="stat-fail">0</div></div>
+                <div class="stat-card"><div class="label">Inconclusive</div><div class="value gray" id="stat-inconclusive">0</div></div>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg,var(--card),rgba(59,130,246,.08))">
+                <h3>&#128161; How It Works</h3>
+                <ol style="color:var(--muted);padding-left:20px;line-height:2.2">
+                    <li><strong style="color:var(--text)">Load a Batch</strong> &mdash; YAML file with hypothesis specs (sample pre-loaded)</li>
+                    <li><strong style="color:var(--text)">Run Tests</strong> &mdash; agent reads each hypothesis, writes SQL, runs queries, applies statistics</li>
+                    <li><strong style="color:var(--text)">View Results</strong> &mdash; pass/fail/inconclusive with p-values, effect sizes, and full reasoning</li>
+                    <li><strong style="color:var(--text)">Explore DB</strong> &mdash; browse the demo database tables and run custom queries</li>
+                    <li><strong style="color:var(--text)">Audit Log</strong> &mdash; every SQL query the agent executed is logged</li>
+                </ol>
+                <p style="color:var(--muted);margin-top:12px;font-size:.88rem"><strong style="color:var(--accent-l)">Demo mode:</strong> Works without an API key using built-in statistical simulation on a synthetic analytics database (2,000 users, 6 cohorts, posts, sentiment, engagement data).</p>
+            </div>
+        </div>
+
+        <!-- BATCHES -->
+        <div id="section-batches" class="section">
+            <div class="page-header"><h2>Hypothesis Batches</h2><p>Manage YAML hypothesis batch files</p></div>
+            <div id="batch-list"></div>
+        </div>
+
+        <!-- RUN -->
+        <div id="section-run" class="section">
+            <div class="page-header"><h2>Run Tests</h2><p>Execute hypothesis tests via the agent</p></div>
+            <div class="card">
+                <h3>&#9654; Run a Batch</h3>
+                <div class="form-grid">
+                    <div class="form-group full"><label>Batch</label><select id="run-batch-select"></select></div>
+                </div>
+                <div class="btn-group"><button class="btn btn-primary" id="btn-run-batch" onclick="runSelectedBatch()">Run All Hypotheses</button></div>
+            </div>
+            <div id="run-results"></div>
+
+            <div class="card">
+                <h3>&#128300; Test a Single Hypothesis</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>ID</label><input type="text" id="single-id" value="SINGLE_001"/></div>
+                    <div class="form-group"><label>Type</label>
+                        <select id="single-type"><option value="comparison">Comparison</option><option value="trend">Trend</option><option value="correlation">Correlation</option><option value="distribution">Distribution</option></select>
+                    </div>
+                    <div class="form-group full"><label>Title</label><input type="text" id="single-title" placeholder="e.g. Economic anxiety users have lower sentiment"/></div>
+                    <div class="form-group"><label>Expected Direction</label>
+                        <select id="single-direction"><option value="lower">Lower</option><option value="higher">Higher</option><option value="different">Different</option></select>
+                    </div>
+                    <div class="form-group full"><label>Description</label><textarea id="single-desc" rows="3" placeholder="Describe what you're testing..."></textarea></div>
+                </div>
+                <div class="btn-group"><button class="btn btn-primary" id="btn-run-single" onclick="runSingleHypothesis()">Test Hypothesis</button></div>
+            </div>
+            <div id="single-result"></div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="section-results" class="section">
+            <div class="page-header"><h2>Results</h2><p>View completed batch test results</p></div>
+            <div id="results-list"></div>
+        </div>
+
+        <!-- EXPLORE DB -->
+        <div id="section-explore" class="section">
+            <div class="page-header"><h2>Explore Database</h2><p>Browse tables and run read-only SQL queries</p></div>
+            <div class="card">
+                <h3>&#128451; Tables</h3>
+                <div id="db-tables" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+            </div>
+            <div class="card">
+                <h3>&#128269; Query</h3>
+                <div class="form-group full"><label>SQL (SELECT only)</label>
+                    <textarea id="explore-query" rows="4" style="font-family:'SF Mono',Menlo,monospace;font-size:.88rem" placeholder="SELECT cohort, COUNT(*) as n FROM user_cohorts GROUP BY cohort ORDER BY n DESC"></textarea>
+                </div>
+                <div class="btn-group"><button class="btn btn-primary" id="btn-explore-query" onclick="runExploreQuery()">Run Query</button></div>
+            </div>
+            <div id="explore-result" style="margin-top:16px"></div>
+        </div>
+
+        <!-- AUDIT LOG -->
+        <div id="section-audit" class="section">
+            <div class="page-header"><h2>Audit Log</h2><p>Every SQL query the agent executed</p></div>
+            <div class="card">
+                <div style="overflow-x:auto"><table>
+                    <thead><tr><th>Time</th><th>Hypothesis</th><th>Query</th><th>Status</th><th>Rows/Error</th></tr></thead>
+                    <tbody id="audit-log-body"><tr><td colspan="5" style="text-align:center;color:var(--muted)">No queries logged yet</td></tr></tbody>
+                </table></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

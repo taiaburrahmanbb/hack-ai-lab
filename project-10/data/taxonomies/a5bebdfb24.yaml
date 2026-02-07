@@ -1,0 +1,187 @@
+categories:
+- description: Posts expressing worry or frustration about personal finances, inflation,
+    cost of living, job insecurity, or economic downturn
+  keywords:
+  - inflation
+  - rent
+  - groceries
+  - layoffs
+  - recession
+  - paycheck
+  - cost of living
+  - wages
+  - debt
+  - unemployment
+  name: Economic Anxiety
+  parent: null
+- description: Social media content about climate change, environmental disasters,
+    sustainability efforts, or green policy debate
+  keywords:
+  - climate change
+  - wildfire
+  - flood
+  - emissions
+  - renewable energy
+  - fossil fuels
+  - carbon footprint
+  - net zero
+  - pollution
+  - sustainability
+  name: Climate & Environment
+  parent: null
+- description: Posts celebrating or fearing technology advances — AI replacing jobs,
+    new product launches, tech dystopia, or startup culture
+  keywords:
+  - AI
+  - ChatGPT
+  - automation
+  - robots
+  - Silicon Valley
+  - tech layoffs
+  - AGI
+  - machine learning
+  - deepfake
+  - startups
+  name: Tech Hype & AI Fear
+  parent: null
+- description: Content about physical/mental health, healthcare costs, fitness trends,
+    pandemic aftermath, or wellness misinformation
+  keywords:
+  - mental health
+  - anxiety
+  - therapy
+  - vaccine
+  - healthcare
+  - gym
+  - burnout
+  - self-care
+  - insurance
+  - wellness
+  name: Health & Wellness
+  parent: null
+- description: Highly partisan posts expressing anger toward political figures, parties,
+    policies, or perceived injustice in governance
+  keywords:
+  - corrupt
+  - rigged
+  - politician
+  - Congress
+  - election
+  - protest
+  - censorship
+  - freedom
+  - government
+  - outrage
+  name: Political Outrage
+  parent: null
+- description: Advocacy posts about racial equity, gender rights, LGBTQ+ issues, disability
+    inclusion, or systemic discrimination
+  keywords:
+  - equality
+  - racism
+  - BLM
+  - feminism
+  - LGBTQ
+  - discrimination
+  - privilege
+  - inclusion
+  - representation
+  - justice
+  name: Social Justice & Equality
+  parent: null
+- description: Posts spreading unverified claims, conspiracy theories, distrust in
+    institutions, or 'do your own research' rhetoric
+  keywords:
+  - cover-up
+  - mainstream media
+  - they don't want you to know
+  - hoax
+  - wake up
+  - conspiracy
+  - deep state
+  - propaganda
+  - fake news
+  - controlled
+  name: Misinformation & Conspiracy
+  parent: null
+- description: Debates about cultural values, woke vs. traditional, cancel culture,
+    immigration identity, or generational conflict
+  keywords:
+  - cancel culture
+  - woke
+  - tradition
+  - gen Z
+  - boomer
+  - immigrant
+  - values
+  - identity
+  - culture war
+  - political correctness
+  name: Culture War & Identity
+  parent: null
+- description: Posts about personal branding, side hustles, crypto/NFT promotion,
+    grindset mentality, or lifestyle flexing
+  keywords:
+  - passive income
+  - hustle
+  - grind
+  - crypto
+  - NFT
+  - entrepreneur
+  - brand
+  - followers
+  - monetize
+  - dropshipping
+  name: Influencer & Hustle Culture
+  parent: null
+- description: Wholesome or uplifting posts — acts of kindness, local community wins,
+    heartwarming stories, or positive news
+  keywords:
+  - wholesome
+  - kindness
+  - community
+  - volunteer
+  - hero
+  - donate
+  - reunion
+  - faith in humanity
+  - good news
+  - inspire
+  name: Community & Feel-Good
+  parent: null
+- description: Real-time posts reacting to breaking events — natural disasters, shootings,
+    geopolitical conflict, or major incidents
+  keywords:
+  - breaking
+  - developing
+  - shooting
+  - earthquake
+  - explosion
+  - war
+  - emergency
+  - evacuate
+  - casualties
+  - live updates
+  name: Breaking News & Crisis
+  parent: null
+- description: Posts about movies, music, celebrities, memes, viral trends, gaming,
+    or reality TV
+  keywords:
+  - movie
+  - album
+  - concert
+  - celebrity
+  - meme
+  - viral
+  - streaming
+  - Netflix
+  - gaming
+  - reality TV
+  name: Entertainment & Pop Culture
+  parent: null
+category_count: 12
+created_at: '2026-02-06T19:02:01.655891'
+description: Comprehensive narrative categories for classifying social media posts,
+  tweets, comments, and threads across platforms.
+id: a5bebdfb24
+name: Social Media Narrative Taxonomy
